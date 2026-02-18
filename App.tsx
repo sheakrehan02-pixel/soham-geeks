@@ -1,20 +1,41 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { HomeScreen } from './src/screens/HomeScreen';
+import { ProfileScreen } from './src/screens/ProfileScreen';
+import { ReadingsScreen } from './src/screens/ReadingsScreen';
+import { TrendsScreen } from './src/screens/TrendsScreen';
 
-export default function App() {
+type Tab = 'profile' | 'readings' | 'trends';
+
+function AppContent() {
+  const [activeTab, setActiveTab] = useState<Tab>('profile');
+
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case 'profile':
+        return <ProfileScreen />;
+      case 'readings':
+        return <ReadingsScreen />;
+      case 'trends':
+        return <TrendsScreen />;
+      default:
+        return <ProfileScreen />;
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <HomeScreen activeTab={activeTab} onTabChange={setActiveTab}>
+      {renderTabContent()}
+    </HomeScreen>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default function App() {
+  return (
+    <SafeAreaProvider>
+      <StatusBar style="dark" />
+      <AppContent />
+    </SafeAreaProvider>
+  );
+}
